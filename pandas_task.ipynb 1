@@ -1,0 +1,14 @@
+import pandas as pd
+
+def automated_stat_analyzer(df, column_name):
+
+    if pd.api.types.is_numeric_dtype(df[column_name]):
+        return {
+            "Mean": df[column_name].mean(),
+            "Median": df[column_name].median(),
+            "Std": df[column_name].std()
+        }
+    else:
+        return {
+            "Mode": df[column_name].mode()[0]
+        }
