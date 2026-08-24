@@ -1,0 +1,16 @@
+def null_handling_strategy(df, strategy="fill_mean"):
+
+    if strategy == "drop_rows":
+        return df.dropna()
+
+    elif strategy == "fill_mean":
+        df = df.copy()
+        columns = df.select_dtypes("number").columns
+        df[columns] = df[columns].fillna(df[columns].mean())
+        return df
+
+    elif strategy == "fill_median":
+        df = df.copy()
+        columns = df.select_dtypes("number").columns
+        df[columns] = df[columns].fillna(df[columns].median())
+        return df
